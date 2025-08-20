@@ -12,13 +12,15 @@ export const useUserStore = defineStore('user', {
       const response = await axios.post('/api/login', credentials)
       this.token = response.data.access_token
       axios.defaults.headers.common['Authorization'] = `Bearer ${this.token}`
+      await this.fetchUser()
     },
     async fetchUser() {
       try {
         const response = await axios.get('/api/user')
         this.user = response.data
       } catch (error) {
-        console.error('Error al obtoner usuario:', error)
+        this.user = null
+        console.error('No autenticado o error:', error)
       }
     },
     async logout() {

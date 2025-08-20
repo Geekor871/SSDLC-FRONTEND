@@ -1,36 +1,33 @@
 <template>
   <div>
     <router-view />
+    <button v-if="userStore.user" @click="logout" class="logout-button">Cerrar Sesión</button>
   </div>
 </template>
 
 <script setup>
-import { onMounted } from 'vue'
-import axios from './api/axios'
+import { useUserStore } from './stores/user'
+import { useRouter } from 'vue-router'
 
-onMounted(() => {
-  getCSRFToken()
-})
+const userStore = useUserStore()
+const router = useRouter()
 
-const getCSRFToken = async () => {
-  try {
-    await axios.get('/sanctum/csrf-cookie')
-    await getUser()
-  } catch (error) {
-    console.error('Error al obtener CSRF Token:', error)
-  }
-}
-
-const getUser = async () => {
-  try {
-    const response = await axios.get('/api/user')
-    console.log('Usuario autenticado:', response.data)
-  } catch (error) {
-    if (error.response?.status === 401) {
-      console.log('Usuario no autenticado')
-    } else {
-      console.error('Error al obtener usuario:', error.response)
-    }
-  }
+const logout = async () => {
+  await userStore.logout()
+  router.push('/login')
 }
 </script>
+
+<style>
+.logout-button {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background-color: #e11d48;
+  color: white;
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+</style>
