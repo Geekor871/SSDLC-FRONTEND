@@ -23,17 +23,25 @@
       </div>
     </div>
     <p v-else>No hay incidencias registradas.</p>
+
+>
+
   </div>
+
 </template>
+
 <script setup>
 import { ref, onMounted } from 'vue'
 import axios from '@/api/axios'
 import { useUserStore } from '@/stores/user'
 import { useRouter } from 'vue-router'
 
+
+
 const incidences = ref([])
 const userStore = useUserStore()
 const router = useRouter()
+const token = ref(localStorage.getItem('token'))
 
 onMounted(async () => {
   try {
