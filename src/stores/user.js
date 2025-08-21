@@ -12,6 +12,7 @@ export const useUserStore = defineStore('user', {
       const response = await axios.post('/api/login', credentials)
       this.token = response.data.access_token
       axios.defaults.headers.common['Authorization'] = `Bearer ${this.token}`
+      localStorage.setItem('token', this.token)
     },
     async fetchUser() {
       try {
