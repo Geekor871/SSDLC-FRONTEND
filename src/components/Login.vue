@@ -1,13 +1,13 @@
 <template>
-  <div class="main-container" style="text-align: center">
-    <form @submit.prevent="handleLogin">
+  <div class="main-container">
+    <form @submit.prevent="handleLogin" class="login-form">
       <h1>Bienvenido!</h1>
-      <h1>Por favor, inicia sesion</h1>
-      <br />
-      <input v-model="email" type="email" placeholder="Email" required /> <br />
-      <input v-model="password" type="password" placeholder="Contraseña" required /> <br />
-      <br />
-      <button type="Submit">Iniciar Sesión</button>
+      <p>Por favor, inicia sesión</p>
+
+      <input v-model="email" type="email" placeholder="Email" required />
+      <input v-model="password" type="password" placeholder="Contraseña" required />
+
+      <button type="submit">Iniciar Sesión</button>
     </form>
   </div>
 </template>
@@ -35,30 +35,70 @@ const handleLogin = async () => {
 </script>
 
 <style scoped>
+/* Fondo degradado y centrado */
 .main-container {
-  text-align: center;
-  margin-top: 50px;
-}
-
-.button-group {
   display: flex;
   justify-content: center;
-  gap: 10px;
-  margin-top: 20px;
+  align-items: center;
+  min-height: 100vh;
+  font-family: 'Arial', sans-serif;
 }
 
-button {
-  padding: 12px 24px;
-  font-size: 16px;
-  cursor: pointer;
+/* Formulario con sombra y bordes redondeados */
+.login-form {
+  background-color: white;
+  padding: 40px 30px;
+  border-radius: 12px;
+  box-shadow: 0px 10px 25px rgba(0, 0, 0, 0.15);
+  width: 100%;
+  max-width: 400px;
+  text-align: center;
+}
+
+.login-form h1 {
+  margin-bottom: 10px;
+  color: #2d3436;
+}
+
+.login-form p {
+  margin-bottom: 30px;
+  color: #636e72;
+}
+
+/* Inputs modernos */
+.login-form input {
+  width: 100%;
+  padding: 12px 15px;
+  margin-bottom: 20px;
+  border: 1px solid #dfe6e9;
   border-radius: 8px;
-  border: none;
-  background-color: #0c540d;
-  color: white;
+  font-size: 16px;
   transition: 0.3s;
 }
 
-button:hover {
-  background-color: #084d14;
+.login-form input:focus {
+  outline: none;
+  border-color: #6ab04c;
+  box-shadow: 0 0 5px rgba(106, 176, 76, 0.5);
+}
+
+/* Botón con efecto hover */
+.login-form button {
+  width: 100%;
+  padding: 12px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  border-radius: 8px;
+  border: none;
+  color: white;
+  background: #6ab04c;
+  transition: all 0.3s ease;
+}
+
+.login-form button:hover {
+  background: #4caf2c;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
 }
 </style>
